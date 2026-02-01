@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chutuku horny sweet darling thanvi?</title>
+  <style>
+    :root{
+      --bgA:#ffe6ee;
+      --bgB:#ffd3e1;
+      --card:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --pink:#ff4d7d;
+      --pink2:#ff2f68;
+      --shadow: 0 18px 50px rgba(0,0,0,0.14);
+      --soft: 0 10px 26px rgba(0,0,0,0.10);
+      --dash: rgba(0,0,0,0.10);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--bgA), var(--bgB));
+      color: var(--ink);
+      padding: 18px;
+    }
+
+    .wrap{ width:min(980px,100%); display:grid; place-items:center; }
+
+    .card{
+      width:min(980px,100%);
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3vw, 34px);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .header{
+      text-align:center;
+      display:grid;
+      gap: 10px;
+      place-items:center;
+      margin-bottom: 10px;
+    }
+
+    /* Bear icon badge like screenshot */
+    .badge{
+      width: 86px;
+      height: 86px;
+      border-radius: 18px;
+      background: rgba(255,77,125,0.10);
+      display:grid;
+      place-items:center;
+      position: relative;
+      overflow:hidden;
+    }
+    .badge img{
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      transform: translateY(1px);
+    }
+    .badge::after{
+      content:"💗";
+      position:absolute;
+      right: -8px;
+      top: -10px;
+      font-size: 22px;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 8px 10px rgba(255,0,70,0.25));
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(26px, 4vw, 46px);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mid-emoji{
+      font-size: 22px;
+      margin-top: 2px;
+      filter: drop-shadow(0 10px 12px rgba(255,0,70,0.18));
+    }
+
+    /* Button playground like screenshot */
+    .playground{
+      margin-top: 18px;
+      position: relative;
+      height: 220px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.65);
+      border: 1px dashed var(--dash);
+      overflow:hidden;
+      display:block;
+    }
+
+    .btn{
+      border:none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 800;
+      cursor:pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .15s ease, background .15s ease, filter .15s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: scale(0.98); }
+
+    .btn-yes{
+      background: var(--pink);
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(255,77,125,0.35);
+    }
+    .btn-yes:hover{ background: var(--pink2); filter: brightness(1.02); }
+
+    .btn-no{
+      background: #f3f4f6;
+      color:#111;
+      border: 1px solid rgba(0,0,0,0.10);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+    }
+
+    /* initial button positions like your screenshot (left side) */
+    #yesBtn{ position:absolute; left: 34px; top: 78px; }
+    #noBtn { position:absolute; left: 44px; top: 125px; }
+
+    .hint{
+      margin-top: 12px;
+      text-align:center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Success screen */
+    .success{ display:none; animation: pop .35s ease both; }
+    @keyframes pop{
+      from{ transform: translateY(10px); opacity:0; }
+      to{ transform: translateY(0); opacity:1; }
+    }
+
+    .success h2{
+      margin: 10px 0 6px;
+      font-size: clamp(20px, 3vw, 30px);
+      text-align:center;
+    }
+    .success p{
+      margin: 0 0 14px;
+      text-align:center;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .photo{
+      width:100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: var(--soft);
+      transition: transform .18s ease;
+      background: #fff;
+    }
+    .photo:hover{ transform: scale(1.02); }
+
+    .loading{
+      text-align:center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .footer-note{
+      margin-top: 14px;
+      text-align:center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Confetti */
+    .confetti{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      display:none;
+    }
+    .confetti span{
+      position:absolute;
+      top:-10px;
+      font-size: 18px;
+      animation: fall linear forwards;
+      opacity: .95;
+    }
+    @keyframes fall{
+      to{ transform: translateY(260px) rotate(360deg); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="confetti" id="confetti"></div>
+
+      <!-- ASK SCREEN -->
+      <div id="askScreen">
+        <div class="header">
+          <div class="badge">
+            <!-- put your bear image here -->
+            <img src="assets/bear.png" alt="cute bear" />
+          </div>
+
+          <h1 id="questionText">Your Partner, will you be my Valentine?</h1>
+          <div class="mid-emoji">💘</div>
+          <p class="sub">Go on… you know you want to 😄</p>
+        </div>
+
+        <div class="playground" id="playground">
+          <button class="btn btn-yes" id="yesBtn">Yes</button>
+          <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+
+        <div class="hint">Tip: Try pressing “No” 😳</div>
+      </div>
+
+      <!-- SUCCESS SCREEN -->
+      <div class="success" id="successScreen">
+        <div class="header">
+          <div class="badge">
+            <img src="assets/bear.png" alt="cute bear" />
+          </div>
+          <h2 id="successTitle">Yayyy!! 🎉💖</h2>
+          <p id="successMsg">You just made me the happiest person ever.</p>
+        </div>
+
+        <div class="loading" id="loadingText">Loading our cute photos… 🥰</div>
+        <div class="gallery" id="gallery"></div>
+
+        <div class="footer-note">Made with love 💞</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Customize these ======
+    const PARTNER_NAME = "Thanvitha"; // change this
+    const QUESTION = `${PARTNER_NAME}, will you be my Valentine? 💘`;
+    const SUCCESS_TITLE = `Yayyy ${PARTNER_NAME}!! 🎉💖`;
+    const SUCCESS_MESSAGE = "I love u so much — here’s us being happy 🥰";
+
+    // If you have photos named 1..14 (any of jpg/jpeg/png), keep PHOTO_COUNT
+    const PHOTO_COUNT = 14;
+    // ============================
+
+    const questionText = document.getElementById("questionText");
+    const successTitle = document.getElementById("successTitle");
+    const successMsg = document.getElementById("successMsg");
+
+    const askScreen = document.getElementById("askScreen");
+    const successScreen = document.getElementById("successScreen");
+
+    const playground = document.getElementById("playground");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    const gallery = document.getElementById("gallery");
+    const confetti = document.getElementById("confetti");
+    const loadingText = document.getElementById("loadingText");
+
+    questionText.textContent = QUESTION;
+    successTitle.textContent = SUCCESS_TITLE;
+    successMsg.textContent = SUCCESS_MESSAGE;
+
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function moveNoButton() {
+      const pad = 12;
+      const area = playground.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+
+      const maxX = area.width - btn.width - pad;
+      const maxY = area.height - btn.height - pad;
+
+      const x = Math.random() * maxX + pad;
+      const y = Math.random() * maxY + pad;
+
+      noBtn.style.left = `${clamp(x, pad, maxX)}px`;
+      noBtn.style.top  = `${clamp(y, pad, maxY)}px`;
+    }
+
+    // Dodge "No": hover + click + focus + touch
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); moveNoButton(); });
+    noBtn.addEventListener("focus", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, { passive: false });
+
+    yesBtn.addEventListener("click", async () => {
+      askScreen.style.display = "none";
+      successScreen.style.display = "block";
+      launchConfetti();
+      await renderGalleryAuto();
+    });
+
+    // ✅ AUTO-FIX for images not working:
+    // tries photos/1.jpg, photos/1.jpeg, photos/1.png (and uppercase too)
+    const exts = ["jpg","jpeg","png","JPG","JPEG","PNG"];
+
+    function loadFirstWorking(candidates) {
+      return new Promise((resolve) => {
+        let i = 0;
+        const img = new Image();
+        const tryNext = () => {
+          if (i >= candidates.length) return resolve(null);
+          img.onload = () => resolve(candidates[i]);
+          img.onerror = () => { i++; tryNext(); };
+          img.src = candidates[i];
+        };
+        tryNext();
+      });
+    }
+
+    async function renderGalleryAuto() {
+      gallery.innerHTML = "";
+      loadingText.style.display = "block";
+
+      let loaded = 0;
+
+      for (let n = 1; n <= PHOTO_COUNT; n++) {
+        const candidates = exts.map(ext => `photos/${n}.${ext}`);
+        const src = await loadFirstWorking(candidates);
+
+        if (src) {
+          const el = document.createElement("img");
+          el.className = "photo";
+          el.src = src;
+          el.alt = "Us ❤️";
+          el.loading = "lazy";
+          gallery.appendChild(el);
+          loaded++;
+        }
+      }
+
+      loadingText.textContent = loaded
+        ? `Loaded ${loaded} photos 🥰`
+        : `No photos found 😅 Check your /photos folder names.`;
+
+      // hide after a bit
+      setTimeout(() => { loadingText.style.display = "none"; }, 1400);
+    }
+
+    function launchConfetti() {
+      confetti.style.display = "block";
+      confetti.innerHTML = "";
+      const emojis = ["💖","🎉","✨","💘","🥰","🌸","💕","❤️"];
+      const count = 30;
+
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDuration = (1.2 + Math.random() * 1.6) + "s";
+        s.style.animationDelay = (Math.random() * 0.25) + "s";
+        confetti.appendChild(s);
+      }
+
+      setTimeout(() => { confetti.style.display = "none"; }, 2600);
+    }
+
+    moveNoButton();
+  </script>
+</body>
+</html>
